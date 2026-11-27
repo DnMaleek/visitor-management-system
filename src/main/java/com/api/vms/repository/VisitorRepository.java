@@ -1,5 +1,6 @@
 package com.api.vms.repository;
 
+import com.api.vms.entity.Department;
 import com.api.vms.entity.Visitor;
 import com.api.vms.entity.User;
 import com.api.vms.entity.enums.VisitorStatus;
@@ -45,4 +46,9 @@ public interface VisitorRepository extends JpaRepository<Visitor, Long> {
 
     Page<Visitor> findAll(Pageable pageable);
 
+    List<Visitor> findByDepartment(Department dept);
+
+    List<Visitor> findByHost(User user);
+
+    List<Visitor> findByRecordedBy(User user);
 }

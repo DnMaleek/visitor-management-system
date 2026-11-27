@@ -61,6 +61,8 @@ function renderTable() {
   if (pageInfo) {
     pageInfo.innerText = total === 0 ? "No records" : `Showing ${startIdx + 1} to ${Math.min(startIdx + pageSize, total)} of ${total}`;
   }
+  const pagination = pageInfo?.closest(".pagination");
+  if (pagination) pagination.style.display = list.length ? "" : "none";
   const prevBtn = document.getElementById("prevBtn");
   if (prevBtn) prevBtn.disabled = currentPage === 1;
   const nextBtn = document.getElementById("nextBtn");

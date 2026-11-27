@@ -11,6 +11,8 @@ async function setupLayout() {
   const role     = localStorage.getItem("role") || "";
 
   buildMenu();
+  setupResponsiveTables();
+  setupSidebarControls();
 
   document.getElementById("username").innerText  = username;
   document.getElementById("userInitial").innerText = username.charAt(0).toUpperCase();
@@ -25,6 +27,64 @@ async function setupLayout() {
   document.querySelectorAll(".menu").forEach(link => {
     if (link.href && link.href.includes(path)) link.classList.add("active");
   });
+}
+
+function setupResponsiveTables() {
+  document.querySelectorAll(".table").forEach(table => {
+    const headers = [...table.querySelectorAll("thead th")]
+      .map(header => header.textContent.trim());
+    const body = table.tBodies[0];
+    if (!headers.length || !body) return;
+
+    const setLabels = () => {
+      [...body.rows].forEach(row => {
+        if (row.cells.length !== headers.length ||
+            [...row.cells].some(cell => cell.colSpan !== 1)) return;
+
+        [...row.cells].forEach((cell, index) => {
+          cell.dataset.label = headers[index];
+        });
+      });
+    };
+
+    setLabels();
+    new MutationObserver(setLabels).observe(body, { childList: true, subtree: true });
+  });
+}
+
+function setupSidebarControls() {
+  const toggle = document.getElementById("sidebarToggle");
+  if (!toggle) return;
+
+  toggle.addEventListener("click", () => toggleSidebar());
+  document.querySelectorAll(".sidebar .menu").forEach(link => {
+    link.addEventListener("click", () => toggleSidebar(false));
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && document.body.classList.contains("sidebar-open")) {
+      toggleSidebar(false);
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 900 && document.body.classList.contains("sidebar-open")) {
+      toggleSidebar(false, false);
+    }
+  });
+}
+
+function toggleSidebar(open = !document.body.classList.contains("sidebar-open"), restoreFocus = true) {
+  const toggle = document.getElementById("sidebarToggle");
+  document.body.classList.toggle("sidebar-open", open);
+  toggle?.setAttribute("aria-expanded", String(open));
+  toggle?.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+
+  if (open) {
+    document.querySelector(".sidebar .menu")?.focus();
+  } else if (restoreFocus) {
+    toggle?.focus();
+  }
 }
 
 // ── SVG icons ─────────────────────────────────────────────────

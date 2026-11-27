@@ -165,6 +165,8 @@ function renderHostPage() {
       pageInfoEl.innerText = `Showing ${startIdx + 1}-${endIdx} of ${totalCount} records`;
     }
   }
+  const pagination = pageInfoEl?.closest(".pagination");
+  if (pagination) pagination.style.display = pageList.length ? "" : "none";
 
   const prevBtn = document.getElementById("hostPrevBtn");
   if (prevBtn) prevBtn.disabled = (hostCurrentPage === 1);
@@ -303,6 +305,8 @@ function renderGuardPage() {
       pageInfoEl.innerText = `Showing ${startIdx + 1}-${endIdx} of ${totalCount} records`;
     }
   }
+  const pagination = pageInfoEl?.closest(".pagination");
+  if (pagination) pagination.style.display = pageList.length ? "" : "none";
 
   const prevBtn = document.getElementById("guardPrevBtn");
   if (prevBtn) prevBtn.disabled = (guardCurrentPage === 1);

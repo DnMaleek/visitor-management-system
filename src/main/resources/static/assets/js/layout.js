@@ -4,14 +4,13 @@ async function loadComponent(element, file) {
 }
 
 async function setupLayout() {
-  await loadComponent("#sidebar", "../../components/sidebar.html");
-  await loadComponent("#navbar",  "../../components/navbar.html");
+  buildMenu();
+  setupResponsiveTables();
+  await loadComponent("#navbar", "../../components/navbar.html");
 
   const username = localStorage.getItem("username") || "User";
   const role     = localStorage.getItem("role") || "";
 
-  buildMenu();
-  setupResponsiveTables();
   setupSidebarControls();
 
   document.getElementById("username").innerText  = username;
@@ -102,35 +101,9 @@ const IC = {
 
 function buildMenu() {
   const role = localStorage.getItem("role");
-  let html = "";
-
-  if (role === "ADMIN") {
-    html += `<span class="sidebar-section-label">Admin</span>
-      <a class="menu" href="/pages/admin/dashboard.html">${IC.dashboard} Dashboard</a>
-      <a class="menu" href="/pages/admin/users.html">${IC.users} Users</a>
-      <a class="menu" href="/pages/admin/departments.html">${IC.departments} Departments</a>
-      <a class="menu" href="/pages/admin/visitors.html">${IC.visitors} Visitors</a>`;
-  }
-
-  if (role === "HOST") {
-    html += `<span class="sidebar-section-label">Host</span>
-      <a class="menu" href="/pages/host/pending.html">${IC.pending} Pending Visitors</a>
-      <a class="menu" href="/pages/host/visitors.html">${IC.visitors} My Visitors</a>`;
-  }
-
-  if (role === "SECURITY_GUARD") {
-    html += `<span class="sidebar-section-label">Security</span>
-      <a class="menu" href="/pages/security/register.html">${IC.register} Register Visitor</a>
-      <a class="menu" href="/pages/security/checkin.html">${IC.checkin} Check In</a>
-      <a class="menu" href="/pages/security/checkout.html">${IC.checkout} Check Out</a>
-      <a class="menu" href="/pages/security/today.html">${IC.visitors} Today's Visitors</a>`;
-  }
-
-  // My Profile — available to every role
-  html += `<span class="sidebar-section-label" style="margin-top:8px;">Account</span>
-    <a class="menu" href="/pages/profile.html">${IC.profile} My Profile</a>`;
-
-  document.getElementById("menu").innerHTML = html;
+  document.querySelectorAll("[data-role-menu]").forEach(menu => {
+    menu.hidden = menu.dataset.roleMenu !== role;
+  });
 }
 
 function logout() {
